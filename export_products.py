@@ -51,7 +51,8 @@ def read_catalog(db):
                 dest = "images/" + os.path.splitext(os.path.basename(lp))[0] + ".jpg"
                 optimize(lp, os.path.join(HERE, dest)); imgs.append(dest)
         out.append({"id": "p%d" % r["id"], "name": r["name"], "price": round((r["price_cents"] or 0) / 100, 2),
-                    "description": r["description"] or "", "category": r["category"] or "", "images": imgs, "sample": False})
+                    "description": r["description"] or "", "category": r["category"] or "", "images": imgs,
+                    "buy_url": r["buy_url"] or "", "sample": False})
     return out
 
 def samples(start):

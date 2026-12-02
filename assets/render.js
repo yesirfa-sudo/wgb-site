@@ -85,7 +85,8 @@
   function card(p, site) {
     var desc = String(p.description || '').split('\n').filter(function (x) { return x.trim(); }).map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') || '<p>Message us on Telegram to order.</p>';
     var imgs = (p.images && p.images.length) ? p.images : [];
-    return '<article class="store-product reveal" data-product data-simple="1" data-id="' + esc(p.id) + '" data-identifier="' + esc(p.id) + '" data-name="' + esc(p.name) + '" data-price="' + p.price + '" data-price-text="' + money(p.price) + '" data-fixed-qty="0" data-images="' + esc(imgs.join('|')) + '">' +
+    var buyAttr = p.buy_url ? ' data-buy-url="' + esc(p.buy_url) + '"' : '';
+    return '<article class="store-product reveal" data-product data-simple="1" data-id="' + esc(p.id) + '" data-identifier="' + esc(p.id) + '" data-name="' + esc(p.name) + '" data-price="' + p.price + '" data-price-text="' + money(p.price) + '" data-fixed-qty="0" data-images="' + esc(imgs.join('|')) + '"' + buyAttr + '>' +
       '<a class="card-link" href="#" aria-label="' + esc(p.name) + ', ' + money(p.price) + '" data-product-open>' +
       '<div class="product-image"><img src="' + esc(imgs[0] || '') + '" alt="' + esc(p.name) + '" loading="lazy" decoding="async" width="640" height="360">' + (p.featured ? '<span class="badge">Featured</span>' : '') + '</div>' +
       '<div class="product-body"><h3 class="product-title">' + esc(p.name) + '</h3>' +

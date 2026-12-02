@@ -157,7 +157,7 @@
     product.body.appendChild(row);
     const current = () => Math.max(1, Math.min(parseInt(qty.value, 10) || 1, parseInt(qty.max, 10) || 99));
     qty.addEventListener('input', () => { total.textContent = formatMoney(d.priceText, unit * current()); });
-    const order = el('a', { class: 'btn btn-primary', href: tg(), target: '_blank', rel: 'noopener noreferrer', text: label.order });
+    const order = el('a', { class: 'btn btn-primary', href: d.buyUrl || tg(), target: '_blank', rel: 'noopener noreferrer', text: label.order });
     const add = el('button', { type: 'button', class: 'btn btn-outline', text: label.add });
     const view = el('button', { type: 'button', class: 'btn btn-outline', text: label.viewCart });
     product.foot.textContent = '';
