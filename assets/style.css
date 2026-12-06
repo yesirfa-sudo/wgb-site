@@ -229,3 +229,15 @@ input[type=number]{height:44px;width:92px;padding:0 10px;border-radius:10px;bord
 .faq-item summary::after{content:"+";font-size:1.3rem;color:var(--soft)}
 .faq-item[open] summary::after{content:"\2212"}
 .faq-item p{margin:0 0 18px;color:var(--muted)}
+
+
+/* front-page gallery upload box (opens Telegram catalog bot) */
+.upload-gallery{padding-top:8px;padding-bottom:8px}
+.upload-box{display:block;margin:0 auto;max-width:720px;padding:36px 28px;text-align:center;border-radius:24px;
+  border:1px dashed rgba(0,204,255,.45);background:radial-gradient(520px 200px at 50% 0,rgba(0,204,255,.12),transparent 70%),linear-gradient(160deg,var(--panel2),var(--panel));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 12px 40px rgba(0,0,0,.35);transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.upload-box:hover{transform:translateY(-2px);border-color:rgba(0,204,255,.85);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 16px 48px rgba(0,204,255,.12)}
+.upload-box-icon{font-size:2rem;margin-bottom:8px}
+.upload-box h2{font:700 clamp(1.4rem,3.6vw,2.1rem)/1.12 var(--display);letter-spacing:-.02em;margin:6px 0 10px}
+.upload-box p{margin:0 auto 22px;max-width:520px;color:var(--muted)}
+.upload-box .btn{pointer-events:none}

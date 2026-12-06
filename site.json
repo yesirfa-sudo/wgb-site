@@ -1,12 +1,12 @@
 {
   "brand": {
     "name": "wGB ",
-    "mark": "◇",
+    "mark": "\u25c7",
     "sub": "NFA Account"
   },
   "seo": {
-    "title": "wGB◇ | Digital products",
-    "description": "Browse the wGB◇ catalog and order through Telegram."
+    "title": "wGB\u25c7 | Digital products",
+    "description": "Browse the wGB\u25c7 catalog and order through Telegram."
   },
   "telegram": "https://t.me/AlphaTest3",
   "colors": {
@@ -29,7 +29,8 @@
     "why": true,
     "support": true,
     "faq": false,
-    "telegramFloat": true
+    "telegramFloat": true,
+    "uploadGallery": true
   },
   "nav": {
     "products": "Products",
@@ -53,7 +54,7 @@
     "line1": "Real quality",
     "line2": "Highly vouched",
     "text": "No other NFA seller can match our quality \n                 GUARENTEED",
-    "primaryButton": "Browse products →",
+    "primaryButton": "Browse products \u2192",
     "secondaryButton": "Message on Telegram"
   },
   "perks": [
@@ -131,7 +132,7 @@
     "eyebrow": "Support",
     "heading": "Questions? Just ask.",
     "text": "Our Telegram channel is the fastest way to reach us for orders and help.",
-    "button": "Open Telegram →"
+    "button": "Open Telegram \u2192"
   },
   "faq": {
     "eyebrow": "FAQ",
@@ -173,12 +174,20 @@
         ]
       }
     ],
-    "legal": "© wGB◇. All rights reserved."
+    "legal": "\u00a9 wGB\u25c7. All rights reserved."
   },
   "products": {
     "order": [],
     "overrides": {}
   },
   "version": 1,
-  "updated": "2026-11-27T14:06:52.299Z"
+  "updated": "2026-11-27T14:06:52.299Z",
+  "uploadGallery": {
+    "enabled": true,
+    "url": "https://t.me/ROBINHOOD_asBOT?start=new",
+    "eyebrow": "Listing photos",
+    "heading": "Upload a product gallery",
+    "text": "Tap below to open the WHB catalog bot. Drop the account listing photos as a gallery, fill the product details, and submit \u2014 the front-page tiles refresh after sync.",
+    "button": "Open gallery upload \u2192"
+  }
 }
