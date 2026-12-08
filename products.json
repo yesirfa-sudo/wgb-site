@@ -1,128 +1,102 @@
 [
   {
     "id": "p1",
-    "name": "Test",
+    "name": "",
     "price": 10.0,
-    "description": "Test",
-    "category": "Test",
-    "images": [
-      "images/3201ea3add3d416891594a5e85549696.jpg",
-      "images/008519b8856a468486b896039dbb291f.jpg",
-      "images/8e0ca517aa074d64b31c7b86aca6b684.jpg",
-      "images/eb9a6fc2983c44c2b355058f53262ac5.jpg"
-    ],
+    "description": "",
+    "category": "",
+    "images": [],
     "buy_url": "",
     "sample": false
   },
   {
     "id": "p3",
-    "name": "Sample product 1",
+    "name": "",
     "price": 4.99,
-    "description": "Edit me from the bot: open /products, tap this item, then ✏️ Edit to set the real title, description, price and photos.",
+    "description": "",
     "category": "",
-    "images": [
-      "images/seed-sample-1.jpg"
-    ],
+    "images": [],
     "buy_url": "",
     "sample": false
   },
   {
     "id": "p4",
-    "name": "Sample product 2",
+    "name": "",
     "price": 9.99,
-    "description": "Edit me from the bot: open /products, tap this item, then ✏️ Edit to set the real title, description, price and photos.",
+    "description": "",
     "category": "",
-    "images": [
-      "images/seed-sample-2.jpg"
-    ],
+    "images": [],
     "buy_url": "",
     "sample": false
   },
   {
     "id": "p5",
-    "name": "Sample product 3",
+    "name": "",
     "price": 14.99,
-    "description": "Edit me from the bot: open /products, tap this item, then ✏️ Edit to set the real title, description, price and photos.",
+    "description": "",
     "category": "",
-    "images": [
-      "images/seed-sample-3.jpg"
-    ],
+    "images": [],
     "buy_url": "",
     "sample": false
   },
   {
     "id": "p6",
-    "name": "Sample product 4",
+    "name": "",
     "price": 19.99,
-    "description": "Edit me from the bot: open /products, tap this item, then ✏️ Edit to set the real title, description, price and photos.",
+    "description": "",
     "category": "",
-    "images": [
-      "images/seed-sample-4.jpg"
-    ],
+    "images": [],
     "buy_url": "",
     "sample": false
   },
   {
     "id": "p7",
-    "name": "Sample product 5",
+    "name": "",
     "price": 24.99,
-    "description": "Edit me from the bot: open /products, tap this item, then ✏️ Edit to set the real title, description, price and photos.",
+    "description": "",
     "category": "",
-    "images": [
-      "images/seed-sample-5.jpg"
-    ],
+    "images": [],
     "buy_url": "",
     "sample": false
   },
   {
     "id": "p8",
-    "name": "Sample product 6",
+    "name": "",
     "price": 29.99,
-    "description": "Edit me from the bot: open /products, tap this item, then ✏️ Edit to set the real title, description, price and photos.",
+    "description": "",
     "category": "",
-    "images": [
-      "images/seed-sample-6.jpg"
-    ],
+    "images": [],
     "buy_url": "",
     "sample": false
   },
   {
     "id": "p9",
-    "name": "Sample product 7",
+    "name": "",
     "price": 39.99,
-    "description": "Edit me from the bot: open /products, tap this item, then ✏️ Edit to set the real title, description, price and photos.",
+    "description": "",
     "category": "",
-    "images": [
-      "images/seed-sample-7.jpg"
-    ],
+    "images": [],
     "buy_url": "",
     "sample": false
   },
   {
     "id": "p10",
-    "name": "Sample product 8",
+    "name": "",
     "price": 49.99,
-    "description": "Edit me from the bot: open /products, tap this item, then ✏️ Edit to set the real title, description, price and photos.",
+    "description": "",
     "category": "",
-    "images": [
-      "images/seed-sample-8.jpg"
-    ],
+    "images": [],
     "buy_url": "",
     "sample": false
   },
   {
     "id": "p11",
-    "name": "CubanoAlpha22 — CODM NFA LV400 · 7 Mythic",
+    "name": "",
     "price": 25.0,
-    "description": "CubanoAlpha22 · Level 400 · Region: ES (Spain)\n\nMP: Veteran I · Legendary ×7\nBR: Master I · Legendary ×12\n\n7 Mythic weapons · 8 Legendary weapons\nApple — Can Bind (CB) · NFA, ready to bind\nInactive 10+ months (clean)\n\n$25 — DM @Zycaan to buy\nCheck the channel for proofs",
+    "description": "",
     "category": "",
-    "images": [
-      "images/4aa82fabab39461383a5d9aa8b67e6c0.jpg",
-      "images/c433c0175f27427cb58dc61367eb554d.jpg",
-      "images/bdf72b1b5df348d586e3d166846f56b9.jpg",
-      "images/1066844ea8b641c0994db7db16cbe490.jpg"
-    ],
-    "buy_url": "https://t.me/WHBCodm/38",
+    "images": [],
+    "buy_url": "",
     "sample": false
   }
 ]
