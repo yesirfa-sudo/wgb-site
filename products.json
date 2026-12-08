@@ -1,101 +1,125 @@
 [
   {
     "id": "p1",
-    "name": "",
+    "name": "Test",
     "price": 10.0,
-    "description": "",
-    "category": "",
-    "images": [],
+    "description": "Test",
+    "category": "Test",
+    "images": [
+      "placeholders/placeholder-1.jpg"
+    ],
     "buy_url": "",
     "sample": false
   },
   {
     "id": "p3",
-    "name": "",
+    "name": "Sample product 1",
     "price": 4.99,
-    "description": "",
+    "description": "Edit me from the bot: open /products, tap this item, then ✏️ Edit to set the real title, description, price and photos.",
     "category": "",
-    "images": [],
+    "images": [
+      "placeholders/placeholder-2.jpg"
+    ],
     "buy_url": "",
     "sample": false
   },
   {
     "id": "p4",
-    "name": "",
+    "name": "Sample product 2",
     "price": 9.99,
-    "description": "",
+    "description": "Edit me from the bot: open /products, tap this item, then ✏️ Edit to set the real title, description, price and photos.",
     "category": "",
-    "images": [],
+    "images": [
+      "placeholders/placeholder-3.jpg"
+    ],
     "buy_url": "",
     "sample": false
   },
   {
     "id": "p5",
-    "name": "",
+    "name": "Sample product 3",
     "price": 14.99,
-    "description": "",
+    "description": "Edit me from the bot: open /products, tap this item, then ✏️ Edit to set the real title, description, price and photos.",
     "category": "",
-    "images": [],
+    "images": [
+      "placeholders/placeholder-4.jpg"
+    ],
     "buy_url": "",
     "sample": false
   },
   {
     "id": "p6",
-    "name": "",
+    "name": "Sample product 4",
     "price": 19.99,
-    "description": "",
+    "description": "Edit me from the bot: open /products, tap this item, then ✏️ Edit to set the real title, description, price and photos.",
     "category": "",
-    "images": [],
+    "images": [
+      "placeholders/placeholder-5.jpg"
+    ],
     "buy_url": "",
     "sample": false
   },
   {
     "id": "p7",
-    "name": "",
+    "name": "Sample product 5",
     "price": 24.99,
-    "description": "",
+    "description": "Edit me from the bot: open /products, tap this item, then ✏️ Edit to set the real title, description, price and photos.",
     "category": "",
-    "images": [],
+    "images": [
+      "placeholders/placeholder-6.jpg"
+    ],
     "buy_url": "",
     "sample": false
   },
   {
     "id": "p8",
-    "name": "",
+    "name": "Sample product 6",
     "price": 29.99,
-    "description": "",
+    "description": "Edit me from the bot: open /products, tap this item, then ✏️ Edit to set the real title, description, price and photos.",
     "category": "",
-    "images": [],
+    "images": [
+      "placeholders/placeholder-7.jpg"
+    ],
     "buy_url": "",
     "sample": false
   },
   {
     "id": "p9",
-    "name": "",
+    "name": "Sample product 7",
     "price": 39.99,
-    "description": "",
+    "description": "Edit me from the bot: open /products, tap this item, then ✏️ Edit to set the real title, description, price and photos.",
     "category": "",
-    "images": [],
+    "images": [
+      "placeholders/placeholder-1.jpg"
+    ],
     "buy_url": "",
     "sample": false
   },
   {
     "id": "p10",
-    "name": "",
+    "name": "Sample product 8",
     "price": 49.99,
-    "description": "",
+    "description": "Edit me from the bot: open /products, tap this item, then ✏️ Edit to set the real title, description, price and photos.",
     "category": "",
-    "images": [],
+    "images": [
+      "placeholders/placeholder-2.jpg"
+    ],
     "buy_url": "",
     "sample": false
   },
   {
     "id": "p11",
-    "name": "",
-    "price": 25.0,
-    "description": "",
-    "category": "",
-    "images": [],
+    "name": "Jonath*@gmail.com",
+    "price": 60.0,
+    "description": "Hella stacked",
+    "category": "NFA",
+    "images": [
+      "images/0e56e7407eee44329ec482e995e1217f.jpg",
+      "images/d65f9bfb536d4174be5d111e0a1e576e.jpg",
+      "images/b5dc75e0957d409f8327db5d003ae817.jpg",
+      "images/c6ac8d879a544412840e3c8bd263a4f5.jpg",
+      "images/464ed9add376494db4e6ac28c290a7d7.jpg"
+    ],
     "buy_url": "",
     "sample": false
   }
