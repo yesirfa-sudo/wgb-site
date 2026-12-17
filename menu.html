@@ -115,43 +115,68 @@
     padding:5px 11px;border-radius:9px;cursor:pointer;
   }
   .clear:active{border-color:var(--accent);color:var(--accent)}
-  .list{display:flex;flex-direction:column;gap:12px}
-  .item{position:relative}
-  a.product{
-    display:flex;gap:14px;align-items:center;text-decoration:none;color:inherit;
+  .list{display:flex;flex-direction:column;gap:16px}
+  /* ---- card-first tile: the card image IS the tile; details live in a
+     tap-to-reveal description below it. ---- */
+  .item{
+    position:relative;
     background:linear-gradient(180deg,var(--card1),var(--card2));
-    border:1px solid var(--line);border-radius:16px;padding:12px;
+    border:1px solid var(--line);border-radius:16px;
     box-shadow:0 10px 28px rgba(0,0,0,.4);
+    overflow:hidden;
+  }
+  .cardwrap{position:relative}
+  .cardbtn{
+    display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;
     -webkit-tap-highlight-color:transparent;
   }
-  a.product:active{transform:scale(.985);border-color:var(--accent)}
-  .thumb{
-    width:84px;height:84px;flex:0 0 84px;border-radius:12px;overflow:hidden;
-    background:#0a0c10;border:1px solid var(--line);
+  .cardbtn:active .cardimg{opacity:.92}
+  .cardimg{
+    display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;
+    background:#0a0c10;
   }
-  .thumb img{width:100%;height:100%;object-fit:cover;object-position:center 12%;display:block}
-  .info{flex:1;min-width:0}
-  .name{
-    font-family:Oswald,Inter,Arial,sans-serif;
-    font-size:21px;font-weight:600;letter-spacing:.4px;line-height:1.15;
-    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-  }
-  .meta{margin-top:5px;font-size:13.5px;color:var(--sub);line-height:1.55}
-  .meta b{color:var(--txt);font-weight:600}
-  .meta .gold{color:var(--accent);font-weight:600}
   .price{
-    flex:0 0 auto;align-self:flex-start;
+    position:absolute;top:10px;right:10px;z-index:3;
     font-family:Oswald,Inter,Arial,sans-serif;
     font-size:20px;font-weight:700;color:var(--accent);
-    background:var(--accent-soft);border:1px solid var(--accent-border);
+    background:rgba(13,17,23,.85);border:1px solid var(--accent-border);
     border-radius:10px;padding:5px 10px;white-space:nowrap;
+    box-shadow:0 4px 14px rgba(0,0,0,.5);
   }
-  /* ---- sold state: stays in place, red line across, SOLD sign ---- */
-  a.product.sold{opacity:.72}
-  /* Sold title: red, struck through, and reading "name — SOLD". */
-  .item.sold .name{color:var(--red);text-decoration:line-through;text-decoration-thickness:2px}
+  .tap-pill{
+    position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:3;
+    background:rgba(13,17,23,.78);color:var(--txt);
+    border:1px solid var(--line);border-radius:999px;
+    font-size:12px;font-weight:600;padding:5px 12px;white-space:nowrap;
+    pointer-events:none;
+  }
+  .tap-pill .chev{display:inline-block;transition:transform .2s}
+  .item.open .tap-pill .chev{transform:rotate(180deg)}
+  .desc{display:none;padding:14px 14px 16px;border-top:1px solid var(--line)}
+  .item.open .desc{display:block}
+  .dname{
+    font-family:Oswald,Inter,Arial,sans-serif;
+    font-size:23px;font-weight:600;letter-spacing:.4px;line-height:1.15;
+  }
+  .dmeta{margin-top:6px;font-size:13.5px;color:var(--sub);line-height:1.6}
+  .dmeta b{color:var(--txt);font-weight:600}
+  .dmeta .gold{color:var(--accent);font-weight:600}
+  .dactions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+  .dactions a{
+    flex:1;min-width:140px;text-align:center;text-decoration:none;
+    font-family:Inter,Arial,sans-serif;font-size:14px;font-weight:700;
+    padding:11px 12px;border-radius:10px;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .dactions a:active{transform:scale(.98)}
+  .dactions .primary{background:var(--accent);color:#0d1117}
+  .dactions .secondary{background:var(--bg2);border:1px solid var(--accent-border);color:var(--accent)}
+  /* ---- sold state: stays in place, red line across the card, SOLD sign ---- */
+  .item.sold .cardimg{opacity:.78}
+  /* Sold title (in the description): red, struck through, "name — SOLD". */
+  .item.sold .dname{color:var(--red);text-decoration:line-through;text-decoration-thickness:2px}
   .sold-line{
-    display:none;position:absolute;left:2px;right:2px;top:50%;height:3px;
+    display:none;position:absolute;left:0;right:0;top:50%;height:3px;
     background:var(--red);z-index:2;pointer-events:none;
     transform:translateY(-50%);box-shadow:0 0 8px rgba(226,72,61,.7);
   }
@@ -165,7 +190,7 @@
   }
   .item.sold .sold-badge{display:block}
   .mark-sold{
-    display:none;margin:8px 2px 0 auto;
+    display:none;margin:12px 14px 14px auto;
     background:transparent;border:1px solid var(--accent-border);color:var(--accent);
     font-family:Inter,Arial,sans-serif;font-size:12.5px;font-weight:600;
     padding:6px 12px;border-radius:9px;cursor:pointer;
@@ -177,18 +202,15 @@
   /* ---- small phones: tighter cards so lines stop breaking mid-phrase ---- */
   @media (max-width:380px){
     .wrap{padding:16px 12px 32px}
-    a.product{gap:10px;padding:10px}
-    .thumb{width:68px;height:68px;flex-basis:68px}
-    .name{font-size:19px}
-    .meta{font-size:13px}
+    .dname{font-size:21px}
+    .dmeta{font-size:13px}
     .price{font-size:18px}
     .brand{font-size:30px}
   }
   /* ---- tablets and wide screens: two columns ---- */
   @media (min-width:640px){
     .wrap{max-width:760px}
-    .list{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-    .mark-sold{margin-bottom:2px}
+    .list{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
   }
 </style>
 </head>
@@ -204,7 +226,7 @@
     <button id="zoomIn" type="button" aria-label="Zoom in">+</button>
     <button id="themeBtn" type="button" class="theme-btn">WHB Classic</button>
   </div>
-  <p class="hint">Tap an account to open its full card.</p>
+  <p class="hint">Tap a card to see its details.</p>
 
   <div class="filters" id="filters">
     <div class="fgroup" data-group="inactive">
@@ -288,7 +310,7 @@
   a product is marked sold) and is applied on load, then re-fetched every
   30 seconds so a just-sold product flips without a reload. A sold product
   stays in place in the SOLD category: its title turns red with a line
-  through it reading "name — SOLD", its thumbnail swaps to the same card
+  through it reading "name — SOLD", its card image swaps to the same card
   with a big red X (stats/<slug>/card-sold.png), and it keeps the red line
   and SOLD sign.
 */
@@ -403,14 +425,57 @@ applyTheme(themeParam || savedTheme);
 const list = document.getElementById("list");
 const items = {};
 
+/* ---- card-first tiles ----
+   Each product is a tile whose dominant element is its card image
+   (cropped to the top of the card, hero + in-game name). Tapping the
+   image expands a description in place with the details and actions;
+   tapping again (or another card) closes it. The price badge stays on
+   the tile; everything else lives in the description. */
 PRODUCTS.forEach(pr => {
   const item = document.createElement("div");
   item.className = "item";
   item.dataset.pid = pr.id;
 
-  const a = document.createElement("a");
-  a.className = "product";
-  a.href = "stats/" + pr.slug + ".html";
+  const wrap = document.createElement("div");
+  wrap.className = "cardwrap";
+
+  const btn = document.createElement("button");
+  btn.className = "cardbtn";
+  btn.type = "button";
+  btn.setAttribute("aria-expanded", "false");
+  btn.setAttribute("aria-label", "Show details for " + pr.name);
+  btn.setAttribute("aria-controls", "desc-" + pr.id);
+  const img = document.createElement("img");
+  img.className = "cardimg";
+  img.src = "stats/" + pr.slug + "/card.png";
+  img.alt = pr.name + " card";
+  img.loading = "lazy";
+  btn.appendChild(img);
+  wrap.appendChild(btn);
+
+  const price = document.createElement("span");
+  price.className = "price";
+  price.textContent = "$" + pr.price;
+  wrap.appendChild(price);
+
+  const badge = document.createElement("a");
+  badge.className = "sold-badge";
+  badge.textContent = "SOLD";
+  badge.href = BOT + "?start=proof_" + pr.id;
+  wrap.appendChild(badge);
+
+  const line = document.createElement("span");
+  line.className = "sold-line";
+  wrap.appendChild(line);
+
+  const pill = document.createElement("span");
+  pill.className = "tap-pill";
+  pill.innerHTML = '<span class="pill-label">Details</span> <span class="chev">⌄</span>';
+  wrap.appendChild(pill);
+
+  item.appendChild(wrap);
+
+  /* Description: hidden until the card image is tapped. */
   const last = pr.lastPlayed
     ? "Last played <b>" + fmtDate(pr.lastPlayed) + "</b> · " + ago(pr.lastPlayed)
     : "Last played <b>—</b>";
@@ -427,26 +492,34 @@ PRODUCTS.forEach(pr => {
   let binds = "";
   if (pr.linked && pr.linked.length) binds = "<br>Linked: " + pr.linked.map(p => PLAT[p] || p).join(" · ");
   if (pr.bindable && pr.bindable.length) binds += "<br>" + pr.bindable.map(p => PLAT[p] || p).join(" · ") + " bindable";
-  a.innerHTML =
-    '<span class="thumb"><img src="stats/' + pr.slug + '/card.png" alt="" loading="lazy"></span>' +
-    '<span class="info">' +
-      '<span class="name"></span>' +
-      '<span class="meta" style="display:block">Level <b>' + pr.level + '</b> · ' + myth + leg +
-      '<br>' + last + note + binds + '</span>' +
-    '</span>' +
-    '<span class="price">$' + pr.price + '</span>';
-  a.querySelector(".name").textContent = pr.name;
-  item.appendChild(a);
 
-  const line = document.createElement("span");
-  line.className = "sold-line";
-  item.appendChild(line);
-
-  const badge = document.createElement("a");
-  badge.className = "sold-badge";
-  badge.textContent = "SOLD";
-  badge.href = BOT + "?start=proof_" + pr.id;
-  item.appendChild(badge);
+  const desc = document.createElement("div");
+  desc.className = "desc";
+  desc.id = "desc-" + pr.id;
+  const dname = document.createElement("div");
+  dname.className = "dname";
+  dname.textContent = pr.name;
+  const dmeta = document.createElement("div");
+  dmeta.className = "dmeta";
+  dmeta.innerHTML = "Level <b>" + pr.level + "</b> · " + myth + leg +
+    "<br>" + last + note + binds +
+    "<br>Price <b>$" + pr.price + "</b>";
+  const dactions = document.createElement("div");
+  dactions.className = "dactions";
+  const view = document.createElement("a");
+  view.className = "btn primary";
+  view.href = "stats/" + pr.slug + ".html";
+  view.textContent = "View full card";
+  const buy = document.createElement("a");
+  buy.className = "btn secondary";
+  buy.href = "https://t.me/Zycaan";
+  buy.textContent = "DM @Zycaan to buy";
+  dactions.appendChild(view);
+  dactions.appendChild(buy);
+  desc.appendChild(dname);
+  desc.appendChild(dmeta);
+  desc.appendChild(dactions);
+  item.appendChild(desc);
 
   const mark = document.createElement("button");
   mark.className = "mark-sold";
@@ -457,12 +530,31 @@ PRODUCTS.forEach(pr => {
 
   list.appendChild(item);
   items[pr.id] = {
-    item, a, badge, mark, pr,
-    nameEl: a.querySelector(".name"),
-    thumbImg: a.querySelector(".thumb img"),
+    item, btn, pill, badge, mark, pr,
+    nameEl: dname,
+    cardImg: img,
     origName: pr.name, slug: pr.slug
   };
+
+  btn.addEventListener("click", () => toggleDesc(pr.id));
 });
+
+/* Tap a card image to reveal its description; tapping it again (or
+   another card) closes it. Only one description is open at a time. */
+function toggleDesc(pid){
+  const entry = items[pid];
+  const willOpen = !entry.item.classList.contains("open");
+  Object.values(items).forEach(e => {
+    e.item.classList.remove("open");
+    e.btn.setAttribute("aria-expanded", "false");
+    e.pill.querySelector(".pill-label").textContent = "Details";
+  });
+  if (willOpen) {
+    entry.item.classList.add("open");
+    entry.btn.setAttribute("aria-expanded", "true");
+    entry.pill.querySelector(".pill-label").textContent = "Hide";
+  }
+}
 
 /* ---- filters ----
    One row per group, chips toggle on tap. Groups combine with AND, chips
@@ -555,7 +647,6 @@ function applySold(sold){
     const data = sold[pid];
     if (!entry || !data) return;
     entry.item.classList.add("sold");
-    entry.a.classList.add("sold");
     if (data.proof_url) entry.badge.href = data.proof_url;
     // The "Mark as sold" button stays available on sold products too
     // (relabeled): the owner can press it again to re-send the sold
@@ -569,22 +660,22 @@ function applySold(sold){
       entry.nameEl.dataset.sold = "1";
       entry.nameEl.textContent = entry.origName + " — SOLD";
     }
-    // Thumbnail: the same card with a big red X over it. Falls back to
+    // Card image: the same card with a big red X over it. Falls back to
     // the clean card when no sold image was generated (yet).
-    if (!entry.thumbImg.dataset.sold) {
-      entry.thumbImg.dataset.sold = "1";
-      entry.thumbImg.onerror = function(){
+    if (!entry.cardImg.dataset.sold) {
+      entry.cardImg.dataset.sold = "1";
+      entry.cardImg.onerror = function(){
         this.onerror = null;
         this.src = "stats/" + entry.slug + "/card.png";
       };
-      entry.thumbImg.src = "stats/" + entry.slug + "/card-sold.png";
+      entry.cardImg.src = "stats/" + entry.slug + "/card-sold.png";
     }
   });
 }
 
 /* Sold state is fetched on load and re-fetched every 30 seconds, so a
    product that was just marked sold flips to the SOLD look (red
-   strikethrough title, red-X thumbnail) without reloading the page. */
+   strikethrough title, red-X card image) without reloading the page. */
 function refreshSold(){
   fetch("sold.json?v=" + Date.now(), { cache: "no-store" })
     .then(r => r.ok ? r.json() : {})
