@@ -370,12 +370,28 @@
     "name": "LâParça · Level 362",
     "price": 20.0,
     "description": "",
-    "category": "NFA",
+    "category": "SOLD",
     "images": [
       "images/b5b8fa675ecbcfaea8843e94c47bec4e.jpg",
       "images/25059055acc3dd948cd3f14f0d6f7733.jpg",
       "images/53349f0e4b15160661c76099ad289545.jpg",
       "images/b5b76582f91d11b37827b5512ad820fb.jpg"
+    ],
+    "buy_url": "",
+    "sample": false
+  },
+  {
+    "id": "p30",
+    "name": "-Varela2.0 · Level 108",
+    "price": 20.0,
+    "description": "",
+    "category": "NFA",
+    "images": [
+      "images/97aee0d7898ce20752a8700e831be2df.jpg",
+      "images/7eb2c5a72277555655f8cc63312aa679.jpg",
+      "images/44f0e3c8ff9bd8987eb799fdcb7cb2c4.jpg",
+      "images/bc8f63c907380130caab469d94c24ff1.jpg",
+      "images/8eb991adff6bec6975664692a13d9a9a.jpg"
     ],
     "buy_url": "",
     "sample": false
