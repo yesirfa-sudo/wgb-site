@@ -105,6 +105,13 @@ h1,h2,h3,p{margin:0}
 .store-product:hover .product-image img{transform:scale(1.06);filter:none}
 .product-body{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;text-align:right;padding:16px 16px 12px 4px;min-width:0}
 .product-title{font:700 1.2rem/1.15 var(--display);letter-spacing:-.01em;overflow-wrap:anywhere}
+/* sold products: red struck-through title, SOLD badge, and a big red X over the image */
+.store-product.sold{opacity:.78}
+.store-product.sold .product-title{color:#e2483d;text-decoration:line-through;text-decoration-thickness:2px}
+.sold-badge{position:absolute;top:10px;right:10px;z-index:3;padding:4px 10px;border-radius:8px;font-size:.66rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:#e2483d;box-shadow:0 2px 10px rgba(0,0,0,.5)}
+.sold-x{position:absolute;inset:0;z-index:2;pointer-events:none}
+.sold-x::before,.sold-x::after{content:"";position:absolute;left:50%;top:50%;width:150%;height:11%;background:rgba(226,72,61,.85);border-radius:4px;transform:translate(-50%,-50%) rotate(45deg)}
+.sold-x::after{transform:translate(-50%,-50%) rotate(-45deg)}
 .product-meta{display:flex;align-items:center;gap:10px;width:100%;justify-content:space-between;margin-top:14px}
 .product-buy{font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:left;font-weight:600}
 .price-pill{display:inline-flex;align-items:center;gap:6px;color:var(--text);font-weight:800}

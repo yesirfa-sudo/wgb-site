@@ -119,6 +119,8 @@
   }
   /* ---- sold state: stays in place, red line across, SOLD sign ---- */
   a.product.sold{opacity:.72}
+  /* Sold title: red, struck through, and reading "name — SOLD". */
+  .item.sold .name{color:var(--red);text-decoration:line-through;text-decoration-thickness:2px}
   .sold-line{
     display:none;position:absolute;left:2px;right:2px;top:50%;height:3px;
     background:var(--red);z-index:2;pointer-events:none;
@@ -191,8 +193,12 @@
   lastPlayed is ISO local time of the last match shown on the card; null
   means the card has no last-activity date.
   Sold state lives in sold.json next to this page (written by the bot when
-  a product is marked sold) and is applied on load; sold products stay in
-  place with a red line and a SOLD sign.
+  a product is marked sold) and is applied on load, then re-fetched every
+  30 seconds so a just-sold product flips without a reload. A sold product
+  stays in place in the SOLD category: its title turns red with a line
+  through it reading "name — SOLD", its thumbnail swaps to the same card
+  with a big red X (stats/<slug>/card-sold.png), and it keeps the red line
+  and SOLD sign.
 */
 const PRODUCTS = [
   { id: 16, name: "ZØMBÎ3®",        level: 422, mythics: 48, mc: 9, mw: 39, lastPlayed: "2026-12-12T16:42", price: 70, slug: "7072557027553705985" },
@@ -349,7 +355,12 @@ PRODUCTS.forEach(pr => {
   item.appendChild(mark);
 
   list.appendChild(item);
-  items[pr.id] = { item, a, badge, mark };
+  items[pr.id] = {
+    item, a, badge, mark,
+    nameEl: a.querySelector(".name"),
+    thumbImg: a.querySelector(".thumb img"),
+    origName: pr.name, slug: pr.slug
+  };
 });
 
 function applySold(sold){
@@ -361,13 +372,36 @@ function applySold(sold){
     entry.a.classList.add("sold");
     if (data.proof_url) entry.badge.href = data.proof_url;
     entry.mark.style.display = "none";
+    // Title: red + struck through, reading "name — SOLD" (idempotent:
+    // the poll below re-runs this, so never append twice).
+    if (!entry.nameEl.dataset.sold) {
+      entry.nameEl.dataset.sold = "1";
+      entry.nameEl.textContent = entry.origName + " — SOLD";
+    }
+    // Thumbnail: the same card with a big red X over it. Falls back to
+    // the clean card when no sold image was generated (yet).
+    if (!entry.thumbImg.dataset.sold) {
+      entry.thumbImg.dataset.sold = "1";
+      entry.thumbImg.onerror = function(){
+        this.onerror = null;
+        this.src = "stats/" + entry.slug + "/card.png";
+      };
+      entry.thumbImg.src = "stats/" + entry.slug + "/card-sold.png";
+    }
   });
 }
 
-fetch("sold.json?v=" + Date.now(), { cache: "no-store" })
-  .then(r => r.ok ? r.json() : {})
-  .then(applySold)
-  .catch(() => {});
+/* Sold state is fetched on load and re-fetched every 30 seconds, so a
+   product that was just marked sold flips to the SOLD look (red
+   strikethrough title, red-X thumbnail) without reloading the page. */
+function refreshSold(){
+  fetch("sold.json?v=" + Date.now(), { cache: "no-store" })
+    .then(r => r.ok ? r.json() : {})
+    .then(applySold)
+    .catch(() => {});
+}
+refreshSold();
+setInterval(refreshSold, 30000);
 
 isAdmin().then(admin => {
   if (!admin) return;
