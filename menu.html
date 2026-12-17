@@ -33,6 +33,7 @@
   }
   .hint{color:var(--sub);font-size:14px;text-align:center;margin:14px 0 20px}
   .list{display:flex;flex-direction:column;gap:12px}
+  .item{position:relative}
   a.product{
     display:flex;gap:14px;align-items:center;text-decoration:none;color:inherit;
     background:linear-gradient(180deg,#1a1f2b,#12151d);
@@ -62,6 +63,29 @@
     background:rgba(242,193,78,.1);border:1px solid rgba(242,193,78,.35);
     border-radius:10px;padding:5px 10px;white-space:nowrap;
   }
+  /* ---- sold state: stays in place, red line across, SOLD sign ---- */
+  a.product.sold{opacity:.72}
+  .sold-line{
+    display:none;position:absolute;left:2px;right:2px;top:50%;height:3px;
+    background:var(--red);z-index:2;pointer-events:none;
+    transform:translateY(-50%);box-shadow:0 0 8px rgba(226,72,61,.7);
+  }
+  .item.sold .sold-line{display:block}
+  .sold-badge{
+    display:none;position:absolute;top:10px;left:10px;z-index:3;
+    background:var(--red);color:#fff;
+    font-family:Oswald,Inter,Arial,sans-serif;font-weight:700;font-size:15px;
+    letter-spacing:2px;padding:4px 12px;border-radius:8px;text-decoration:none;
+    box-shadow:0 4px 14px rgba(0,0,0,.55);
+  }
+  .item.sold .sold-badge{display:block}
+  .mark-sold{
+    display:none;margin:8px 2px 0 auto;
+    background:transparent;border:1px solid rgba(242,193,78,.5);color:var(--gold);
+    font-family:Inter,Arial,sans-serif;font-size:12.5px;font-weight:600;
+    padding:6px 12px;border-radius:9px;cursor:pointer;
+  }
+  .mark-sold.show{display:block}
   footer{margin-top:26px;text-align:center;color:var(--sub);font-size:13px;line-height:1.7}
   footer a{color:var(--gold);text-decoration:none}
   .updated{color:#5c6675;font-size:12px}
@@ -89,17 +113,27 @@
   cards. Regenerate this list when products are added, removed or repriced.
   lastPlayed is ISO local time of the last match shown on the card; null
   means the card has no last-activity date.
+  Sold state lives in sold.json next to this page (written by the bot when
+  a product is marked sold) and is applied on load; sold products stay in
+  place with a red line and a SOLD sign.
 */
 const PRODUCTS = [
-  { name: "ZØMBÎ3®",        level: 422, mythics: 48, mc: 9, mw: 39, lastPlayed: "2026-12-12T16:42", price: 125, slug: "7072557027553705985" },
-  { name: "甚爾এ",            level: 450, mythics: 32, mc: 5, mw: 27, lastPlayed: "2026-12-06T13:26", price: 60,  slug: "6753669081662554113" },
-  { name: "joinTG@WHBCodm", level: 433, mythics: 8,  mc: 0, mw: 8,  lastPlayed: "2026-12-14T01:07", price: 50,  slug: "p-0165d39b7f" },
-  { name: "ZycaanDaGoat",   level: 307, mythics: 6,  mc: 1, mw: 5,  lastPlayed: "2025-09-28T07:14", price: 0,   slug: "6826414422488711169" },
-  { name: "Josemg1995",     level: 314, mythics: 4,  mc: 1, mw: 3,  lastPlayed: "2026-10-24T13:34", price: 30,  slug: "E6Z9VH" },
-  { name: "Ķrybaby05",      level: 355, mythics: 1,  mc: 1, mw: 0,  lastPlayed: "2026-11-10T11:28", price: 30,  slug: "6742959069877239809" },
-  { name: "Ƹdgardøツ",       level: 400, mythics: 0,  mc: 0, mw: 0,  lastPlayed: null,               price: 50,  slug: "BAE486" },
-  { name: "Valenciafallas", level: 374, mythics: null, mc: null, mw: null, lastPlayed: "2026-12-16T11:32", price: 40, slug: "6746076166098714625", note: "46,570 COD Points" }
+  { id: 16, name: "ZØMBÎ3®",        level: 422, mythics: 48, mc: 9, mw: 39, lastPlayed: "2026-12-12T16:42", price: 125, slug: "7072557027553705985" },
+  { id: 11, name: "甚爾এ",            level: 450, mythics: 32, mc: 5, mw: 27, lastPlayed: "2026-12-06T13:26", price: 60,  slug: "6753669081662554113" },
+  { id: 17, name: "joinTG@WHBCodm", level: 433, mythics: 8,  mc: 0, mw: 8,  lastPlayed: "2026-12-14T01:07", price: 50,  slug: "p-0165d39b7f" },
+  { id: 15, name: "ZycaanDaGoat",   level: 307, mythics: 6,  mc: 1, mw: 5,  lastPlayed: "2025-09-28T07:14", price: 0,   slug: "6826414422488711169" },
+  { id: 12, name: "Josemg1995",     level: 314, mythics: 4,  mc: 1, mw: 3,  lastPlayed: "2026-10-24T13:34", price: 30,  slug: "E6Z9VH" },
+  { id: 19, name: "Ķrybaby05",      level: 355, mythics: 1,  mc: 1, mw: 0,  lastPlayed: "2026-11-10T11:28", price: 30,  slug: "6742959069877239809" },
+  { id: 13, name: "Ƹdgardøツ",       level: 400, mythics: 0,  mc: 0, mw: 0,  lastPlayed: null,               price: 50,  slug: "BAE486" },
+  { id: 21, name: "Valenciafallas", level: 374, mythics: null, mc: null, mw: null, lastPlayed: "2026-12-16T11:32", price: 40, slug: "6746076166098714625", note: "46,570 COD Points" }
 ];
+
+/* Owner check for the "Mark sold" control. The list holds SHA-256 hashes of
+   the owner's Telegram user id (never the id itself). Shown only when the
+   viewer is the owner in the Telegram Web App, or when ?admin=1 is present.
+   The bot itself enforces admin-only on every sold/proof action. */
+const ADMIN_HASHES = ["43121719889eb40a4695bc1e02041bce4eee8e7d5e65c3ccffcacd1910c035a5"];
+const BOT = "https://t.me/ROBINHOOD_asBOT";
 
 const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 
@@ -123,8 +157,30 @@ function ago(iso){
   return "Today";
 }
 
+async function sha256Hex(text){
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
+async function isAdmin(){
+  try {
+    if (new URLSearchParams(location.search).get("admin") === "1") return true;
+    const u = window.Telegram && Telegram.WebApp && Telegram.WebApp.initDataUnsafe && Telegram.WebApp.initDataUnsafe.user;
+    if (u && u.id && window.crypto && crypto.subtle) {
+      return ADMIN_HASHES.includes(await sha256Hex(String(u.id)));
+    }
+  } catch (e) {}
+  return false;
+}
+
 const list = document.getElementById("list");
+const items = {};
+
 PRODUCTS.forEach(pr => {
+  const item = document.createElement("div");
+  item.className = "item";
+  item.dataset.pid = pr.id;
+
   const a = document.createElement("a");
   a.className = "product";
   a.href = "stats/" + pr.slug + ".html";
@@ -145,7 +201,51 @@ PRODUCTS.forEach(pr => {
     '</span>' +
     '<span class="price">$' + pr.price + '</span>';
   a.querySelector(".name").textContent = pr.name;
-  list.appendChild(a);
+  item.appendChild(a);
+
+  const line = document.createElement("span");
+  line.className = "sold-line";
+  item.appendChild(line);
+
+  const badge = document.createElement("a");
+  badge.className = "sold-badge";
+  badge.textContent = "SOLD";
+  badge.href = BOT + "?start=proof_" + pr.id;
+  item.appendChild(badge);
+
+  const mark = document.createElement("button");
+  mark.className = "mark-sold";
+  mark.type = "button";
+  mark.textContent = "Mark as sold";
+  mark.addEventListener("click", () => { location.href = BOT + "?start=sold_" + pr.id; });
+  item.appendChild(mark);
+
+  list.appendChild(item);
+  items[pr.id] = { item, a, badge, mark };
+});
+
+function applySold(sold){
+  Object.keys(sold || {}).forEach(pid => {
+    const entry = items[pid];
+    const data = sold[pid];
+    if (!entry || !data) return;
+    entry.item.classList.add("sold");
+    entry.a.classList.add("sold");
+    if (data.proof_url) entry.badge.href = data.proof_url;
+    entry.mark.style.display = "none";
+  });
+}
+
+fetch("sold.json", { cache: "no-store" })
+  .then(r => r.ok ? r.json() : {})
+  .then(applySold)
+  .catch(() => {});
+
+isAdmin().then(admin => {
+  if (!admin) return;
+  Object.values(items).forEach(({ item, mark }) => {
+    if (!item.classList.contains("sold")) mark.classList.add("show");
+  });
 });
 
 if (window.Telegram && Telegram.WebApp) {
