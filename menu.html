@@ -9,13 +9,19 @@
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0d0f14; --card:#151922; --line:#242b38;
-    --gold:#f2c14e; --red:#e2483d; --txt:#e8edf5; --sub:#9aa6b8;
+    --bg:#0d0f14; --bg2:#1b2130; --card1:#1a1f2b; --card2:#12151d; --line:#242b38;
+    --accent:#f2c14e; --accent-soft:rgba(242,193,78,.1); --accent-border:rgba(242,193,78,.35);
+    --red:#e2483d; --txt:#e8edf5; --sub:#9aa6b8;
+  }
+  body[data-theme="buckyou"]{
+    --bg:#0d1117; --bg2:#161b22; --card1:#161b22; --card2:#0d1117; --line:#30363d;
+    --accent:#ff5da2; --accent-soft:rgba(255,93,162,.12); --accent-border:rgba(255,93,162,.4);
+    --txt:#c9d1d9; --sub:#8b949e;
   }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
   body{
-    background:radial-gradient(900px 480px at 50% -10%,#1b2130,#0d0f14);
+    background:radial-gradient(900px 480px at 50% -10%,var(--bg2),var(--bg));
     color:var(--txt);
     font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
     min-height:100vh;
@@ -24,24 +30,42 @@
   header{text-align:center;margin:6px 0 4px}
   .brand{
     font-family:Oswald,Inter,Arial,sans-serif;
-    font-size:38px;font-weight:700;letter-spacing:4px;color:var(--gold);
+    font-size:38px;font-weight:700;letter-spacing:4px;color:var(--accent);
     line-height:1;
+  }
+  body[data-theme="buckyou"] .brand{
+    background:linear-gradient(90deg,#ff5da2,#e879f9,#a371f7);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
   }
   .brand small{
     display:block;font-size:13px;letter-spacing:5px;color:var(--sub);
     font-weight:500;margin-top:6px;
   }
-  .hint{color:var(--sub);font-size:14px;text-align:center;margin:14px 0 20px}
+  body[data-theme="buckyou"] .brand small{color:var(--sub);-webkit-text-fill-color:var(--sub)}
+  .toolbar{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    margin:14px 0 4px;
+  }
+  .toolbar button{
+    background:var(--card1);border:1px solid var(--line);color:var(--txt);
+    font-family:Inter,Arial,sans-serif;font-size:13px;font-weight:600;
+    padding:6px 11px;border-radius:9px;cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .toolbar button:active{border-color:var(--accent);color:var(--accent)}
+  .toolbar .zoom-label{min-width:44px;text-align:center;font-size:13px;color:var(--sub);font-weight:600}
+  .toolbar .theme-btn{color:var(--accent);border-color:var(--accent-border)}
+  .hint{color:var(--sub);font-size:14px;text-align:center;margin:12px 0 20px}
   .list{display:flex;flex-direction:column;gap:12px}
   .item{position:relative}
   a.product{
     display:flex;gap:14px;align-items:center;text-decoration:none;color:inherit;
-    background:linear-gradient(180deg,#1a1f2b,#12151d);
+    background:linear-gradient(180deg,var(--card1),var(--card2));
     border:1px solid var(--line);border-radius:16px;padding:12px;
     box-shadow:0 10px 28px rgba(0,0,0,.4);
     -webkit-tap-highlight-color:transparent;
   }
-  a.product:active{transform:scale(.985);border-color:var(--gold)}
+  a.product:active{transform:scale(.985);border-color:var(--accent)}
   .thumb{
     width:84px;height:84px;flex:0 0 84px;border-radius:12px;overflow:hidden;
     background:#0a0c10;border:1px solid var(--line);
@@ -55,12 +79,12 @@
   }
   .meta{margin-top:5px;font-size:13.5px;color:var(--sub);line-height:1.55}
   .meta b{color:var(--txt);font-weight:600}
-  .meta .gold{color:var(--gold);font-weight:600}
+  .meta .gold{color:var(--accent);font-weight:600}
   .price{
     flex:0 0 auto;align-self:flex-start;
     font-family:Oswald,Inter,Arial,sans-serif;
-    font-size:20px;font-weight:700;color:var(--gold);
-    background:rgba(242,193,78,.1);border:1px solid rgba(242,193,78,.35);
+    font-size:20px;font-weight:700;color:var(--accent);
+    background:var(--accent-soft);border:1px solid var(--accent-border);
     border-radius:10px;padding:5px 10px;white-space:nowrap;
   }
   /* ---- sold state: stays in place, red line across, SOLD sign ---- */
@@ -81,14 +105,30 @@
   .item.sold .sold-badge{display:block}
   .mark-sold{
     display:none;margin:8px 2px 0 auto;
-    background:transparent;border:1px solid rgba(242,193,78,.5);color:var(--gold);
+    background:transparent;border:1px solid var(--accent-border);color:var(--accent);
     font-family:Inter,Arial,sans-serif;font-size:12.5px;font-weight:600;
     padding:6px 12px;border-radius:9px;cursor:pointer;
   }
   .mark-sold.show{display:block}
   footer{margin-top:26px;text-align:center;color:var(--sub);font-size:13px;line-height:1.7}
-  footer a{color:var(--gold);text-decoration:none}
+  footer a{color:var(--accent);text-decoration:none}
   .updated{color:#5c6675;font-size:12px}
+  /* ---- small phones: tighter cards so lines stop breaking mid-phrase ---- */
+  @media (max-width:380px){
+    .wrap{padding:16px 12px 32px}
+    a.product{gap:10px;padding:10px}
+    .thumb{width:68px;height:68px;flex-basis:68px}
+    .name{font-size:19px}
+    .meta{font-size:13px}
+    .price{font-size:18px}
+    .brand{font-size:33px}
+  }
+  /* ---- tablets and wide screens: two columns ---- */
+  @media (min-width:640px){
+    .wrap{max-width:760px}
+    .list{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .mark-sold{margin-bottom:2px}
+  }
 </style>
 </head>
 <body>
@@ -96,6 +136,12 @@
   <header>
     <div class="brand">WHB<small>CODM.CHEAP</small></div>
   </header>
+  <div class="toolbar">
+    <button id="zoomOut" type="button" aria-label="Zoom out">−</button>
+    <span class="zoom-label" id="zoomLabel">100%</span>
+    <button id="zoomIn" type="button" aria-label="Zoom in">+</button>
+    <button id="themeBtn" type="button" class="theme-btn">BuckYou theme</button>
+  </div>
   <p class="hint">Tap an account to open its full card.</p>
 
   <div class="list" id="list"></div>
@@ -173,6 +219,33 @@ async function isAdmin(){
   return false;
 }
 
+/* ---- zoom + theme (saved per device) ---- */
+const ZOOMS = [70, 80, 90, 100, 110, 120, 130];
+let zoomIdx = ZOOMS.indexOf(parseInt(localStorage.getItem("whb-menu-zoom") || "100", 10));
+if (zoomIdx < 0) zoomIdx = 3;
+function applyZoom(){
+  const v = ZOOMS[zoomIdx];
+  document.body.style.zoom = (v / 100);
+  document.getElementById("zoomLabel").textContent = v + "%";
+  try { localStorage.setItem("whb-menu-zoom", String(v)); } catch (e) {}
+}
+document.getElementById("zoomOut").addEventListener("click", () => { if (zoomIdx > 0) { zoomIdx--; applyZoom(); } });
+document.getElementById("zoomIn").addEventListener("click", () => { if (zoomIdx < ZOOMS.length - 1) { zoomIdx++; applyZoom(); } });
+document.getElementById("zoomLabel").addEventListener("click", () => { zoomIdx = 3; applyZoom(); });
+applyZoom();
+
+const themeBtn = document.getElementById("themeBtn");
+function applyTheme(t){
+  document.body.dataset.theme = t === "buckyou" ? "buckyou" : "";
+  themeBtn.textContent = t === "buckyou" ? "WHB theme" : "BuckYou theme";
+  try { localStorage.setItem("whb-menu-theme", t); } catch (e) {}
+}
+themeBtn.addEventListener("click", () => {
+  applyTheme(document.body.dataset.theme === "buckyou" ? "whb" : "buckyou");
+});
+const themeParam = new URLSearchParams(location.search).get("theme");
+applyTheme(themeParam === "buckyou" || themeParam === "whb" ? themeParam : (localStorage.getItem("whb-menu-theme") || "whb"));
+
 const list = document.getElementById("list");
 const items = {};
 
@@ -236,7 +309,7 @@ function applySold(sold){
   });
 }
 
-fetch("sold.json", { cache: "no-store" })
+fetch("sold.json?v=" + Date.now(), { cache: "no-store" })
   .then(r => r.ok ? r.json() : {})
   .then(applySold)
   .catch(() => {});
