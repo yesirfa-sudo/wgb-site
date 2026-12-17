@@ -3,20 +3,48 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>WHB Shop — CODM Accounts</title>
+<title>BuckYou Shop — CODM Accounts</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+  /* BuckYou colour schemes (from the BuckYou v2 colour-scheme screen).
+     Default: WHB Classic. */
   :root{
+    --bg:#0d1117; --bg2:#161b22; --card1:#161b22; --card2:#0d1117; --line:#30363d;
+    --accent:#58a6ff; --accent-soft:rgba(88,166,255,.12); --accent-border:rgba(88,166,255,.4);
+    --brand1:#ff5da2; --brand2:#a371f7;
+    --red:#e2483d; --txt:#c9d1d9; --sub:#8b949e;
+  }
+  body[data-theme="ocean"]{
+    --bg:#0b1220; --bg2:#0e1a2e; --card1:#101d33; --card2:#0b1220; --line:#1e3a4c;
+    --accent:#38bdf8; --accent-soft:rgba(56,189,248,.12); --accent-border:rgba(56,189,248,.4);
+    --brand1:#3b82f6; --brand2:#22d3ee;
+    --txt:#dbeafe; --sub:#7dd3fc;
+  }
+  body[data-theme="gold"]{
     --bg:#0d0f14; --bg2:#1b2130; --card1:#1a1f2b; --card2:#12151d; --line:#242b38;
     --accent:#f2c14e; --accent-soft:rgba(242,193,78,.1); --accent-border:rgba(242,193,78,.35);
-    --red:#e2483d; --txt:#e8edf5; --sub:#9aa6b8;
+    --brand1:#f59e0b; --brand2:#fde68a;
+    --txt:#e8edf5; --sub:#9aa6b8;
   }
-  body[data-theme="buckyou"]{
-    --bg:#0d1117; --bg2:#161b22; --card1:#161b22; --card2:#0d1117; --line:#30363d;
-    --accent:#ff5da2; --accent-soft:rgba(255,93,162,.12); --accent-border:rgba(255,93,162,.4);
-    --txt:#c9d1d9; --sub:#8b949e;
+  body[data-theme="crimson"]{
+    --bg:#120d0d; --bg2:#1f1212; --card1:#1f1414; --card2:#120d0d; --line:#3d1f1f;
+    --accent:#f97316; --accent-soft:rgba(249,115,22,.12); --accent-border:rgba(249,115,22,.4);
+    --brand1:#ef4444; --brand2:#fb923c;
+    --txt:#fee2e2; --sub:#fca5a5;
+  }
+  body[data-theme="violet"]{
+    --bg:#0e0d16; --bg2:#17142a; --card1:#181430; --card2:#0e0d16; --line:#2e2752;
+    --accent:#a371f7; --accent-soft:rgba(163,113,247,.12); --accent-border:rgba(163,113,247,.4);
+    --brand1:#8b5cf6; --brand2:#60a5fa;
+    --txt:#ede9fe; --sub:#c4b5fd;
+  }
+  body[data-theme="silver"]{
+    --bg:#111318; --bg2:#1a1d24; --card1:#1c1f27; --card2:#111318; --line:#2f333d;
+    --accent:#c9d1d9; --accent-soft:rgba(201,209,217,.1); --accent-border:rgba(201,209,217,.35);
+    --brand1:#e5e7eb; --brand2:#9ca3af;
+    --txt:#e6edf3; --sub:#8b949e;
   }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
@@ -30,21 +58,18 @@
   header{text-align:center;margin:6px 0 4px}
   .brand{
     font-family:Oswald,Inter,Arial,sans-serif;
-    font-size:38px;font-weight:700;letter-spacing:4px;color:var(--accent);
-    line-height:1;
-  }
-  body[data-theme="buckyou"] .brand{
-    background:linear-gradient(90deg,#ff5da2,#e879f9,#a371f7);
+    font-size:34px;font-weight:700;letter-spacing:3px;line-height:1;
+    background:linear-gradient(90deg,var(--brand1),var(--brand2));
     -webkit-background-clip:text;background-clip:text;color:transparent;
   }
   .brand small{
     display:block;font-size:13px;letter-spacing:5px;color:var(--sub);
     font-weight:500;margin-top:6px;
+    -webkit-text-fill-color:var(--sub);
   }
-  body[data-theme="buckyou"] .brand small{color:var(--sub);-webkit-text-fill-color:var(--sub)}
   .toolbar{
     display:flex;align-items:center;justify-content:center;gap:8px;
-    margin:14px 0 4px;
+    margin:14px 0 4px;flex-wrap:wrap;
   }
   .toolbar button{
     background:var(--card1);border:1px solid var(--line);color:var(--txt);
@@ -121,7 +146,7 @@
     .name{font-size:19px}
     .meta{font-size:13px}
     .price{font-size:18px}
-    .brand{font-size:33px}
+    .brand{font-size:30px}
   }
   /* ---- tablets and wide screens: two columns ---- */
   @media (min-width:640px){
@@ -134,20 +159,20 @@
 <body>
 <div class="wrap">
   <header>
-    <div class="brand">WHB<small>CODM.CHEAP</small></div>
+    <div class="brand">BUCKYOU<small>CODM.CHEAP</small></div>
   </header>
   <div class="toolbar">
     <button id="zoomOut" type="button" aria-label="Zoom out">−</button>
     <span class="zoom-label" id="zoomLabel">100%</span>
     <button id="zoomIn" type="button" aria-label="Zoom in">+</button>
-    <button id="themeBtn" type="button" class="theme-btn">BuckYou theme</button>
+    <button id="themeBtn" type="button" class="theme-btn">WHB Classic</button>
   </div>
   <p class="hint">Tap an account to open its full card.</p>
 
   <div class="list" id="list"></div>
 
   <footer>
-    WHB · <a href="https://codm.cheap">codm.cheap</a> · <a href="https://t.me/WHBCodm">t.me/WHBCodm</a><br>
+    BUCKYOU · <a href="https://codm.cheap">codm.cheap</a> · <a href="https://t.me/WHBCodm">t.me/WHBCodm</a><br>
     <span class="updated">Updated 17 Dec 2026 · Names, levels, mythics and last-played dates are taken from each account's card.</span>
   </footer>
 </div>
@@ -221,30 +246,45 @@ async function isAdmin(){
 
 /* ---- zoom + theme (saved per device) ---- */
 const ZOOMS = [70, 80, 90, 100, 110, 120, 130];
-let zoomIdx = ZOOMS.indexOf(parseInt(localStorage.getItem("whb-menu-zoom") || "100", 10));
+let zoomIdx = ZOOMS.indexOf(parseInt(localStorage.getItem("buckyou-menu-zoom") || "100", 10));
 if (zoomIdx < 0) zoomIdx = 3;
 function applyZoom(){
   const v = ZOOMS[zoomIdx];
   document.body.style.zoom = (v / 100);
   document.getElementById("zoomLabel").textContent = v + "%";
-  try { localStorage.setItem("whb-menu-zoom", String(v)); } catch (e) {}
+  try { localStorage.setItem("buckyou-menu-zoom", String(v)); } catch (e) {}
 }
 document.getElementById("zoomOut").addEventListener("click", () => { if (zoomIdx > 0) { zoomIdx--; applyZoom(); } });
 document.getElementById("zoomIn").addEventListener("click", () => { if (zoomIdx < ZOOMS.length - 1) { zoomIdx++; applyZoom(); } });
 document.getElementById("zoomLabel").addEventListener("click", () => { zoomIdx = 3; applyZoom(); });
 applyZoom();
 
+/* BuckYou colour schemes — same names as the BuckYou v2 colour-scheme screen. */
+const SCHEMES = [
+  { id: "classic", name: "WHB Classic" },
+  { id: "ocean",   name: "Ocean Blue" },
+  { id: "gold",    name: "Royal Gold" },
+  { id: "crimson", name: "Crimson Ember" },
+  { id: "violet",  name: "Violet Night" },
+  { id: "silver",  name: "Mono Silver" }
+];
 const themeBtn = document.getElementById("themeBtn");
-function applyTheme(t){
-  document.body.dataset.theme = t === "buckyou" ? "buckyou" : "";
-  themeBtn.textContent = t === "buckyou" ? "WHB theme" : "BuckYou theme";
-  try { localStorage.setItem("whb-menu-theme", t); } catch (e) {}
+let schemeIdx = 0;
+function applyTheme(id){
+  const i = SCHEMES.findIndex(s => s.id === id);
+  schemeIdx = i >= 0 ? i : 0;
+  document.body.dataset.theme = SCHEMES[schemeIdx].id === "classic" ? "" : SCHEMES[schemeIdx].id;
+  themeBtn.textContent = SCHEMES[schemeIdx].name;
+  try { localStorage.setItem("buckyou-menu-theme", SCHEMES[schemeIdx].id); } catch (e) {}
 }
 themeBtn.addEventListener("click", () => {
-  applyTheme(document.body.dataset.theme === "buckyou" ? "whb" : "buckyou");
+  applyTheme(SCHEMES[(schemeIdx + 1) % SCHEMES.length].id);
 });
 const themeParam = new URLSearchParams(location.search).get("theme");
-applyTheme(themeParam === "buckyou" || themeParam === "whb" ? themeParam : (localStorage.getItem("whb-menu-theme") || "whb"));
+let savedTheme = localStorage.getItem("buckyou-menu-theme") || localStorage.getItem("whb-menu-theme") || "classic";
+if (savedTheme === "buckyou") savedTheme = "classic";
+if (savedTheme === "whb") savedTheme = "gold";
+applyTheme(themeParam || savedTheme);
 
 const list = document.getElementById("list");
 const items = {};
