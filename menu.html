@@ -86,6 +86,35 @@
   .toolbar .zoom-label{min-width:44px;text-align:center;font-size:13px;color:var(--sub);font-weight:600}
   .toolbar .theme-btn{color:var(--accent);border-color:var(--accent-border)}
   .hint{color:var(--sub);font-size:14px;text-align:center;margin:12px 0 20px}
+  /* ---- filters ---- */
+  .filters{
+    background:linear-gradient(180deg,var(--card1),var(--card2));
+    border:1px solid var(--line);border-radius:16px;
+    padding:12px 12px 10px;margin:0 0 16px;
+  }
+  .fgroup{display:flex;align-items:flex-start;gap:8px;margin-bottom:8px}
+  .fgroup:last-of-type{margin-bottom:6px}
+  .flabel{
+    flex:0 0 76px;padding-top:7px;
+    font-size:11.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--sub);
+  }
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{
+    background:var(--bg2);border:1px solid var(--line);color:var(--txt);
+    font-family:Inter,Arial,sans-serif;font-size:12.5px;font-weight:600;
+    padding:6px 10px;border-radius:999px;cursor:pointer;
+    -webkit-tap-highlight-color:transparent;white-space:nowrap;
+  }
+  .chip.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+  .fbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:2px}
+  .count{font-size:13px;color:var(--sub)}
+  .count b{color:var(--txt)}
+  .clear{
+    background:transparent;border:1px solid var(--line);color:var(--sub);
+    font-family:Inter,Arial,sans-serif;font-size:12.5px;font-weight:600;
+    padding:5px 11px;border-radius:9px;cursor:pointer;
+  }
+  .clear:active{border-color:var(--accent);color:var(--accent)}
   .list{display:flex;flex-direction:column;gap:12px}
   .item{position:relative}
   a.product{
@@ -177,11 +206,69 @@
   </div>
   <p class="hint">Tap an account to open its full card.</p>
 
+  <div class="filters" id="filters">
+    <div class="fgroup" data-group="inactive">
+      <span class="flabel">Inactive</span>
+      <span class="chips">
+        <button type="button" class="chip" data-value="1-7">1–7 days</button>
+        <button type="button" class="chip" data-value="8-14">2 weeks</button>
+        <button type="button" class="chip" data-value="15-30">1 month</button>
+        <button type="button" class="chip" data-value="31-90">3 months</button>
+        <button type="button" class="chip" data-value="91-180">6 months</button>
+        <button type="button" class="chip" data-value="181-365">6–12 months</button>
+        <button type="button" class="chip" data-value="366+">1 year+</button>
+      </span>
+    </div>
+    <div class="fgroup" data-group="binds">
+      <span class="flabel">Binds</span>
+      <span class="chips">
+        <button type="button" class="chip" data-value="activision">Activision</button>
+        <button type="button" class="chip" data-value="facebook">Facebook</button>
+        <button type="button" class="chip" data-value="apple">Apple</button>
+        <button type="button" class="chip" data-value="google">Google</button>
+        <button type="button" class="chip" data-value="line">Line</button>
+      </span>
+    </div>
+    <div class="fgroup" data-group="level">
+      <span class="flabel">Level</span>
+      <span class="chips">
+        <button type="button" class="chip" data-value="100-199">100–199</button>
+        <button type="button" class="chip" data-value="200-299">200–299</button>
+        <button type="button" class="chip" data-value="300-399">300–399</button>
+        <button type="button" class="chip" data-value="400+">400+</button>
+      </span>
+    </div>
+    <div class="fgroup" data-group="mythics">
+      <span class="flabel">Mythics</span>
+      <span class="chips">
+        <button type="button" class="chip" data-value="1-10">1–10</button>
+        <button type="button" class="chip" data-value="10-15">10–15</button>
+        <button type="button" class="chip" data-value="15-20">15–20</button>
+        <button type="button" class="chip" data-value="20-30">20–30</button>
+        <button type="button" class="chip" data-value="30+">30+</button>
+      </span>
+    </div>
+    <div class="fgroup" data-group="legendaries">
+      <span class="flabel">Legendary</span>
+      <span class="chips">
+        <button type="button" class="chip" data-value="1-10">1–10</button>
+        <button type="button" class="chip" data-value="10-15">10–15</button>
+        <button type="button" class="chip" data-value="15-20">15–20</button>
+        <button type="button" class="chip" data-value="20-30">20–30</button>
+        <button type="button" class="chip" data-value="30+">30+</button>
+      </span>
+    </div>
+    <div class="fbar">
+      <span class="count" id="count"></span>
+      <button type="button" class="clear" id="clearFilters">Clear all</button>
+    </div>
+  </div>
+
   <div class="list" id="list"></div>
 
   <footer>
     BUCKYOU · <a href="https://codm.cheap">codm.cheap</a> · <a href="https://t.me/WHBCodm">t.me/WHBCodm</a><br>
-    <span class="updated">Updated 17 Dec 2026 · Names, levels, mythics and last-played dates are taken from each account's card.</span>
+    <span class="updated">Updated 17 Dec 2026 · Names, levels, mythics, legendaries, binds and last-played dates are taken from each account's card.</span>
   </footer>
 </div>
 
@@ -192,6 +279,11 @@
   cards. Regenerate this list when products are added, removed or repriced.
   lastPlayed is ISO local time of the last match shown on the card; null
   means the card has no last-activity date.
+  leg is the total legendary count (characters + weapons); null means the
+  total is unknown (e.g. no character-collection shot was sent -- a known
+  weapons-only count never stands in for the total). linked / bindable are
+  the platform keys from the card's binds line; null means unknown, never
+  guessed. Filters exclude nulls from their buckets.
   Sold state lives in sold.json next to this page (written by the bot when
   a product is marked sold) and is applied on load, then re-fetched every
   30 seconds so a just-sold product flips without a reload. A sold product
@@ -201,24 +293,24 @@
   and SOLD sign.
 */
 const PRODUCTS = [
-  { id: 16, name: "ZØMBÎ3®",        level: 422, mythics: 48, mc: 9, mw: 39, lastPlayed: "2026-12-12T16:42", price: 70, slug: "7072557027553705985" },
-  { id: 20, name: ".Zycan",          level: 415, mythics: 37, mc: 7, mw: 30, lastPlayed: null,               price: 70, slug: "7173430763428708353" },
-  { id: 11, name: "甚爾এ",            level: 450, mythics: 32, mc: 5, mw: 27, lastPlayed: "2026-12-06T13:26", price: 36,  slug: "6753669081662554113" },
-  { id: 22, name: "__PUNISHER.__",  level: 400, mythics: 13, mc: 3, mw: 10, lastPlayed: "2023-07-26T22:30:32", price: 30, slug: "6747659195464024065" },
-  { id: 23, name: "Severalメ",      level: 400, mythics: 13, mc: 3, mw: 10, lastPlayed: "2028-07-26T20:44:36", price: 30, slug: "7013551808577208321" },
-  { id: 17, name: "joinTG@WHBCodm", level: 433, mythics: 8,  mc: 0, mw: 8,  lastPlayed: "2026-12-14T01:07", price: 30,  slug: "p-0165d39b7f" },
-  { id: 15, name: "ZycaanDaGoat",   level: 307, mythics: 6,  mc: 1, mw: 5,  lastPlayed: "2025-09-28T07:14", price: 0,   slug: "6826414422488711169" },
-  { id: 29, name: "LâParça",       level: 362, mythics: 5,  mc: 0, mw: 5, lastPlayed: "2025-09-09T13:32:40", price: 20, slug: "6754526579416170497" },
-  { id: 12, name: "Josemg1995",     level: 314, mythics: 4,  mc: 1, mw: 3,  lastPlayed: "2026-10-24T13:34", price: 18,  slug: "E6Z9VH" },
-  { id: 24, name: "VladímirPutîn", level: 231, mythics: 4,  mc: 1, mw: 3,  lastPlayed: "2026-10-31T22:20:41", price: 20, slug: "6743700899095052289" },
-  { id: 28, name: "***亗KING亗***", level: 352, mythics: 3,  mc: 0, mw: 3, lastPlayed: "2025-08-28T16:23:29", price: 20, slug: "7148004674292416514" },
-  { id: 30, name: "-Varela2.0",    level: 108, mythics: 3,  mc: 1, mw: 2, lastPlayed: "2023-11-21T20:30:17", price: 20, slug: "7147322603270045697" },
-  { id: 25, name: "Byred",          level: 245, mythics: 2,  mc: 1, mw: 1,  lastPlayed: "2026-02-01T14:40:06", price: 8,  slug: "6742599360309559297" },
-  { id: 26, name: "juankrlos1212", level: 272, mythics: 2,  mc: 0, mw: 2,  lastPlayed: "2025-09-28T21:34:00", price: 8,  slug: "6901077705254240257" },
-  { id: 19, name: "Ķrybaby05",      level: 355, mythics: 1,  mc: 1, mw: 0,  lastPlayed: "2026-11-10T11:28", price: 18,  slug: "6742959069877239809" },
-  { id: 27, name: "۝G_karin_x",     level: 397, mythics: 1,  mc: 0, mw: 1,  lastPlayed: "2026-09-24T12:04:03", price: 8,  slug: "7030387990669819905" },
-  { id: 13, name: "Ƹdgardøツ",       level: 400, mythics: 0,  mc: 0, mw: 0,  lastPlayed: null,               price: 30,  slug: "BAE486" },
-  { id: 21, name: "Valenciafallas", level: 374, mythics: null, mc: null, mw: null, lastPlayed: "2026-12-16T11:32", price: 24, slug: "6746076166098714625", note: "46,570 COD Points" }
+  { id: 16, name: "ZØMBÎ3®",        level: 422, mythics: 48, mc: 9, mw: 39, lastPlayed: "2026-12-12T16:42", price: 70, slug: "7072557027553705985", leg: 161, linked: ["activision"], bindable: ["facebook", "apple", "google", "line"] },
+  { id: 20, name: ".Zycan",          level: 415, mythics: 37, mc: 7, mw: 30, lastPlayed: null,               price: 70, slug: "7173430763428708353", leg: 96, linked: null, bindable: null },
+  { id: 11, name: "甚爾এ",            level: 450, mythics: 32, mc: 5, mw: 27, lastPlayed: "2026-12-06T13:26", price: 36,  slug: "6753669081662554113", leg: null, linked: null, bindable: null },
+  { id: 22, name: "__PUNISHER.__",  level: 400, mythics: 13, mc: 3, mw: 10, lastPlayed: "2023-07-26T22:30:32", price: 30, slug: "6747659195464024065", leg: 38, linked: null, bindable: null },
+  { id: 23, name: "Severalメ",      level: 400, mythics: 13, mc: 3, mw: 10, lastPlayed: "2028-07-26T20:44:36", price: 30, slug: "7013551808577208321", leg: 23, linked: null, bindable: null },
+  { id: 17, name: "joinTG@WHBCodm", level: 433, mythics: 8,  mc: 0, mw: 8,  lastPlayed: "2026-12-14T01:07", price: 30,  slug: "p-0165d39b7f", leg: null, linked: ["activision", "facebook"], bindable: null },
+  { id: 15, name: "ZycaanDaGoat",   level: 307, mythics: 6,  mc: 1, mw: 5,  lastPlayed: "2025-09-28T07:14", price: 0,   slug: "6826414422488711169", leg: null, linked: ["activision"], bindable: null },
+  { id: 29, name: "LâParça",       level: 362, mythics: 5,  mc: 0, mw: 5, lastPlayed: "2025-09-09T13:32:40", price: 20, slug: "6754526579416170497", leg: null, linked: ["activision", "facebook", "google"], bindable: null },
+  { id: 12, name: "Josemg1995",     level: 314, mythics: 4,  mc: 1, mw: 3,  lastPlayed: "2026-10-24T13:34", price: 18,  slug: "E6Z9VH", leg: null, linked: null, bindable: null },
+  { id: 24, name: "VladímirPutîn", level: 231, mythics: 4,  mc: 1, mw: 3,  lastPlayed: "2026-10-31T22:20:41", price: 20, slug: "6743700899095052289", leg: 11, linked: ["activision", "facebook"], bindable: null },
+  { id: 28, name: "***亗KING亗***", level: 352, mythics: 3,  mc: 0, mw: 3, lastPlayed: "2025-08-28T16:23:29", price: 20, slug: "7148004674292416514", leg: null, linked: ["activision"], bindable: null },
+  { id: 30, name: "-Varela2.0",    level: 108, mythics: 3,  mc: 1, mw: 2, lastPlayed: "2023-11-21T20:30:17", price: 20, slug: "7147322603270045697", leg: 2, linked: ["activision"], bindable: null },
+  { id: 25, name: "Byred",          level: 245, mythics: 2,  mc: 1, mw: 1,  lastPlayed: "2026-02-01T14:40:06", price: 8,  slug: "6742599360309559297", leg: 1, linked: ["activision", "facebook"], bindable: null },
+  { id: 26, name: "juankrlos1212", level: 272, mythics: 2,  mc: 0, mw: 2,  lastPlayed: "2025-09-28T21:34:00", price: 8,  slug: "6901077705254240257", leg: null, linked: ["activision"], bindable: null },
+  { id: 19, name: "Ķrybaby05",      level: 355, mythics: 1,  mc: 1, mw: 0,  lastPlayed: "2026-11-10T11:28", price: 18,  slug: "6742959069877239809", leg: null, linked: ["activision", "facebook"], bindable: null },
+  { id: 27, name: "۝G_karin_x",     level: 397, mythics: 1,  mc: 0, mw: 1,  lastPlayed: "2026-09-24T12:04:03", price: 8,  slug: "7030387990669819905", leg: null, linked: null, bindable: null },
+  { id: 13, name: "Ƹdgardøツ",       level: 400, mythics: 0,  mc: 0, mw: 0,  lastPlayed: null,               price: 30,  slug: "BAE486", leg: null, linked: null, bindable: null },
+  { id: 21, name: "Valenciafallas", level: 374, mythics: null, mc: null, mw: null, lastPlayed: "2026-12-16T11:32", price: 24, slug: "6746076166098714625", note: "46,570 COD Points", leg: null, linked: ["activision", "facebook"], bindable: null }
 ];
 
 /* Owner check for the "Mark sold" control. The list holds SHA-256 hashes of
@@ -326,13 +418,21 @@ PRODUCTS.forEach(pr => {
     ? '<span class="gold">— Mythics</span>'
     : '<span class="gold">' + pr.mythics + ' Mythic' + (pr.mythics === 1 ? '' : 's') + '</span> ' +
       '<span style="white-space:nowrap">(' + pr.mc + 'C · ' + pr.mw + 'W)</span>';
+  const leg = pr.leg != null ? ' · <span class="gold" style="white-space:nowrap">' + pr.leg + ' Legendary</span>' : '';
   const note = pr.note ? '<br><span class="gold">' + pr.note + '</span>' : '';
+  /* Binds line, mirroring the card's wording: "Linked: A · B" and, when
+     there are bindable platforms, a second line "X · Y bindable". Shown
+     only when binds are known at all. */
+  const PLAT = { activision: "Activision", facebook: "Facebook", apple: "Apple", google: "Google", line: "Line" };
+  let binds = "";
+  if (pr.linked && pr.linked.length) binds = "<br>Linked: " + pr.linked.map(p => PLAT[p] || p).join(" · ");
+  if (pr.bindable && pr.bindable.length) binds += "<br>" + pr.bindable.map(p => PLAT[p] || p).join(" · ") + " bindable";
   a.innerHTML =
     '<span class="thumb"><img src="stats/' + pr.slug + '/card.png" alt="" loading="lazy"></span>' +
     '<span class="info">' +
       '<span class="name"></span>' +
-      '<span class="meta" style="display:block">Level <b>' + pr.level + '</b> · ' + myth +
-      '<br>' + last + note + '</span>' +
+      '<span class="meta" style="display:block">Level <b>' + pr.level + '</b> · ' + myth + leg +
+      '<br>' + last + note + binds + '</span>' +
     '</span>' +
     '<span class="price">$' + pr.price + '</span>';
   a.querySelector(".name").textContent = pr.name;
@@ -357,12 +457,97 @@ PRODUCTS.forEach(pr => {
 
   list.appendChild(item);
   items[pr.id] = {
-    item, a, badge, mark,
+    item, a, badge, mark, pr,
     nameEl: a.querySelector(".name"),
     thumbImg: a.querySelector(".thumb img"),
     origName: pr.name, slug: pr.slug
   };
 });
+
+/* ---- filters ----
+   One row per group, chips toggle on tap. Groups combine with AND, chips
+   within a group with OR. Unknown values (null) never match a bucket, so
+   those products only show under All.
+   Bucket boundaries (upper bound inclusive):
+   - Inactivity: 1-7d, 8-14d, 15-30d, 31-90d, 91-180d, 181-365d, 366d+.
+     The 6-12 months chip bridges JC's list, which jumps from 6 months to
+     1 year. A future lastPlayed (Several, 2028) matches no bucket.
+   - Level: 100-199, 200-299, 300-399, 400+.
+   - Mythics / Legendaries: 1-10, 11-15, 16-20, 21-30, 31+ (a value of
+     exactly 10 lands in "1-10", 15 in "10-15", 20 in "15-20", 30 in
+     "20-30"). 0 or null mythics / null legendaries match no bucket.
+   - Binds: a platform matches when it is LINKED or BINDABLE on the
+     product. */
+const DAY = 86400000;
+const BUCKETS = {
+  inactive: [
+    { v: "1-7",   min: 1,   max: 7 }, { v: "8-14",  min: 8,   max: 14 },
+    { v: "15-30", min: 15,  max: 30 }, { v: "31-90", min: 31,  max: 90 },
+    { v: "91-180", min: 91, max: 180 }, { v: "181-365", min: 181, max: 365 },
+    { v: "366+",  min: 366, max: Infinity }
+  ],
+  level: [
+    { v: "100-199", min: 100, max: 199 }, { v: "200-299", min: 200, max: 299 },
+    { v: "300-399", min: 300, max: 399 }, { v: "400+", min: 400, max: Infinity }
+  ],
+  mythics: [
+    { v: "1-10", min: 1, max: 10 }, { v: "10-15", min: 11, max: 15 },
+    { v: "15-20", min: 16, max: 20 }, { v: "20-30", min: 21, max: 30 },
+    { v: "30+", min: 31, max: Infinity }
+  ],
+  legendaries: [
+    { v: "1-10", min: 1, max: 10 }, { v: "10-15", min: 11, max: 15 },
+    { v: "15-20", min: 16, max: 20 }, { v: "20-30", min: 21, max: 30 },
+    { v: "30+", min: 31, max: Infinity }
+  ]
+};
+const selected = { inactive: new Set(), binds: new Set(), level: new Set(), mythics: new Set(), legendaries: new Set() };
+
+function inBuckets(value, picked, buckets){
+  if (value == null) return false;
+  return buckets.some(b => picked.has(b.v) && value >= b.min && value <= b.max);
+}
+function matchesFilters(pr){
+  if (selected.inactive.size) {
+    const days = pr.lastPlayed ? Math.floor((Date.now() - new Date(pr.lastPlayed)) / DAY) : null;
+    if (!inBuckets(days, selected.inactive, BUCKETS.inactive)) return false;
+  }
+  if (selected.binds.size) {
+    const have = (pr.linked || []).concat(pr.bindable || []);
+    if (![...selected.binds].some(p => have.includes(p))) return false;
+  }
+  if (selected.level.size && !inBuckets(pr.level, selected.level, BUCKETS.level)) return false;
+  if (selected.mythics.size && !inBuckets(pr.mythics, selected.mythics, BUCKETS.mythics)) return false;
+  if (selected.legendaries.size && !inBuckets(pr.leg, selected.legendaries, BUCKETS.legendaries)) return false;
+  return true;
+}
+const countEl = document.getElementById("count");
+function applyFilters(){
+  let shown = 0;
+  PRODUCTS.forEach(pr => {
+    const ok = matchesFilters(pr);
+    items[pr.id].item.style.display = ok ? "" : "none";
+    if (ok) shown++;
+  });
+  countEl.innerHTML = "Showing <b>" + shown + "</b> of " + PRODUCTS.length + " accounts";
+}
+document.querySelectorAll(".fgroup").forEach(group => {
+  const name = group.dataset.group;
+  group.querySelectorAll(".chip").forEach(chip => {
+    chip.addEventListener("click", () => {
+      const v = chip.dataset.value;
+      if (selected[name].has(v)) { selected[name].delete(v); chip.classList.remove("on"); }
+      else { selected[name].add(v); chip.classList.add("on"); }
+      applyFilters();
+    });
+  });
+});
+document.getElementById("clearFilters").addEventListener("click", () => {
+  Object.values(selected).forEach(s => s.clear());
+  document.querySelectorAll(".chip.on").forEach(c => c.classList.remove("on"));
+  applyFilters();
+});
+applyFilters();
 
 function applySold(sold){
   Object.keys(sold || {}).forEach(pid => {
@@ -372,7 +557,12 @@ function applySold(sold){
     entry.item.classList.add("sold");
     entry.a.classList.add("sold");
     if (data.proof_url) entry.badge.href = data.proof_url;
-    entry.mark.style.display = "none";
+    // The "Mark as sold" button stays available on sold products too
+    // (relabeled): the owner can press it again to re-send the sold
+    // post — re-forward to AlphaTest3 and re-edit the original card
+    // post — when a forward messed up. Visibility is still owner-only
+    // (the isAdmin block below adds "show"); never hide it here.
+    entry.mark.textContent = "Re-send sold post";
     // Title: red + struck through, reading "name — SOLD" (idempotent:
     // the poll below re-runs this, so never append twice).
     if (!entry.nameEl.dataset.sold) {
@@ -406,8 +596,11 @@ setInterval(refreshSold, 30000);
 
 isAdmin().then(admin => {
   if (!admin) return;
-  Object.values(items).forEach(({ item, mark }) => {
-    if (!item.classList.contains("sold")) mark.classList.add("show");
+  // The button is shown for every product, sold or not: on a sold
+  // product it reads "Re-send sold post" (see applySold) so the owner
+  // can re-run the sold forward/edit when one messed up.
+  Object.values(items).forEach(({ mark }) => {
+    mark.classList.add("show");
   });
 });
 
