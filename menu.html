@@ -97,7 +97,8 @@ const PRODUCTS = [
   { name: "ZycaanDaGoat",   level: 307, mythics: 6,  mc: 1, mw: 5,  lastPlayed: "2025-09-28T07:14", price: 0,   slug: "6826414422488711169" },
   { name: "Josemg1995",     level: 314, mythics: 4,  mc: 1, mw: 3,  lastPlayed: "2026-10-24T13:34", price: 30,  slug: "E6Z9VH" },
   { name: "Ķrybaby05",      level: 355, mythics: 1,  mc: 1, mw: 0,  lastPlayed: "2026-11-10T11:28", price: 30,  slug: "6742959069877239809" },
-  { name: "Ƹdgardøツ",       level: 400, mythics: 0,  mc: 0, mw: 0,  lastPlayed: null,               price: 50,  slug: "BAE486" }
+  { name: "Ƹdgardøツ",       level: 400, mythics: 0,  mc: 0, mw: 0,  lastPlayed: null,               price: 50,  slug: "BAE486" },
+  { name: "Valenciafallas", level: 374, mythics: null, mc: null, mw: null, lastPlayed: "2026-12-16T11:32", price: 40, slug: "6746076166098714625", note: "46,570 COD Points" }
 ];
 
 const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -130,13 +131,17 @@ PRODUCTS.forEach(pr => {
   const last = pr.lastPlayed
     ? "Last played <b>" + fmtDate(pr.lastPlayed) + "</b> · " + ago(pr.lastPlayed)
     : "Last played <b>—</b>";
+  const myth = pr.mythics == null
+    ? '<span class="gold">— Mythics</span>'
+    : '<span class="gold">' + pr.mythics + ' Mythic' + (pr.mythics === 1 ? '' : 's') + '</span> ' +
+      '<span style="white-space:nowrap">(' + pr.mc + 'C · ' + pr.mw + 'W)</span>';
+  const note = pr.note ? '<br><span class="gold">' + pr.note + '</span>' : '';
   a.innerHTML =
     '<span class="thumb"><img src="stats/' + pr.slug + '/card.png" alt="" loading="lazy"></span>' +
     '<span class="info">' +
       '<span class="name"></span>' +
-      '<span class="meta" style="display:block">Level <b>' + pr.level + '</b> · ' +
-      '<span class="gold">' + pr.mythics + ' Mythic' + (pr.mythics === 1 ? '' : 's') + '</span> ' +
-      '<span style="white-space:nowrap">(' + pr.mc + 'C · ' + pr.mw + 'W)</span><br>' + last + '</span>' +
+      '<span class="meta" style="display:block">Level <b>' + pr.level + '</b> · ' + myth +
+      '<br>' + last + note + '</span>' +
     '</span>' +
     '<span class="price">$' + pr.price + '</span>';
   a.querySelector(".name").textContent = pr.name;
