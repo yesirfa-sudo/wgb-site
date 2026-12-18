@@ -224,21 +224,6 @@
     "sample": false
   },
   {
-    "id": "p21",
-    "name": "Valenciafallas · Level 374",
-    "price": 24.0,
-    "description": "",
-    "category": "NFA",
-    "images": [
-      "images/68c73b5ea5b31e4bfe73c6dc472198e1.jpg",
-      "images/d9e00b2414f9acec7212597b371151ee.jpg",
-      "images/fe5350d9b308cd839acc00028f9be539.jpg",
-      "images/87be1b4719e8b1d86ff8cc23c4941ad6.jpg"
-    ],
-    "buy_url": "",
-    "sample": false
-  },
-  {
     "id": "p22",
     "name": "__PUNISHER.__ · Level 400",
     "price": 30.0,
