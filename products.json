@@ -224,24 +224,6 @@
     "sample": false
   },
   {
-    "id": "p20",
-    "name": ".Zycan · Level 415",
-    "price": 70.0,
-    "description": ".",
-    "category": "NFA",
-    "images": [
-      "images/d60db46b79beb51ba1382faafe295982.jpg",
-      "images/1cc8566ab1a0b5a621ddbc8af1449eb3.jpg",
-      "images/d7b614cb9fe8fe4bd26e52c8c0aa7297.jpg",
-      "images/c010173e72709efb78ade75b01ecb7ce.jpg",
-      "images/b9058edbdedfe3a6d8a836b5536545ae.jpg",
-      "images/cdd2286a2043f86bd6b767126d484a2d.jpg",
-      "images/8c80c93e9523b9d2201cce7d55c3c294.jpg"
-    ],
-    "buy_url": "",
-    "sample": false
-  },
-  {
     "id": "p21",
     "name": "Valenciafallas · Level 374",
     "price": 24.0,
